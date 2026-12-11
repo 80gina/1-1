@@ -1,0 +1,6 @@
+
+# 임시저장·숨긴 내용은 내 컴퓨터에만 둔다
+data/admin.json
+data/drafts/
+data/*.tmp
+__pycache__/

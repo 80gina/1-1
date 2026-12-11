@@ -1,0 +1,540 @@
+{
+  "design": 1,
+  "items": [
+    {
+      "id": "mindily",
+      "group": "featured",
+      "title": "Mindily · AI 감정 코치",
+      "kind": "코디세이 최종 프로젝트 · 3인 팀 개발 담당",
+      "summary": "일기를 쓰면 AI가 감정을 읽고, 출처가 있는 회복 활동까지 이어 줍니다.",
+      "detail": "",
+      "tech": "Python · FastAPI · 감정 분류 모델 · RAG",
+      "image": "images/works/mindily.jpg",
+      "alt": "Mindily 첫 화면. 오늘 마음이 어떤지 묻고 일기 쓰기 버튼이 있다",
+      "links": [
+        {
+          "label": "써 보기",
+          "url": "https://yellowmug-mindily.hf.space"
+        },
+        {
+          "label": "코드",
+          "url": "https://github.com/80gina/MM"
+        }
+      ],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "jecheol",
+      "group": "featured",
+      "title": "제철밥상 플래너 · AI 비서",
+      "kind": "코디세이 AI Agent 프로젝트",
+      "summary": "만들 음식을 말하면, 필요한 재료를 지금 사도 되는 값인지 알려 줍니다.",
+      "detail": "",
+      "tech": "FastAPI · 가격 시계열 분석 · 생성형 AI",
+      "image": "images/works/jecheol.jpg",
+      "alt": "제철밥상 플래너 화면. 음식을 입력하는 칸과 조건 선택 버튼이 있다",
+      "links": [
+        {
+          "label": "써 보기",
+          "url": "https://jecheol-ai-secretary.vercel.app"
+        }
+      ],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "websl",
+      "group": "featured",
+      "title": "수업 설계소",
+      "kind": "강사용 AI 도구",
+      "summary": "수강생 인원과 시간을 알려 주면 요리교실 진행표, 준비물, 강사 멘트를 만들어 줍니다.",
+      "detail": "",
+      "tech": "웹 · 생성형 AI",
+      "image": "images/works/websl.jpg",
+      "alt": "수업 설계소 첫 화면. 설계 시작하기 버튼이 있다",
+      "links": [
+        {
+          "label": "써 보기",
+          "url": "https://web-s-one.vercel.app"
+        }
+      ],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "emotion-map",
+      "group": "featured",
+      "title": "감정 맵 탐험대",
+      "kind": "수업용 웹게임",
+      "summary": "감정 카드와 표정으로 마음을 알아보는 놀이와 안전·교통 미니게임 8가지를 담았습니다.",
+      "detail": "",
+      "tech": "HTML · CSS · JavaScript",
+      "image": "images/works/emotion-map.jpg",
+      "alt": "감정 맵 탐험대 첫 화면. 여러 감정 게임을 고를 수 있다",
+      "links": [
+        {
+          "label": "놀아 보기",
+          "url": "https://web-0926wwcb4za4.skywork.website/?v=11"
+        }
+      ],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "essay",
+      "group": "featured",
+      "title": "영어 에세이 첨삭 아틀리에",
+      "kind": "영작 수업 도구",
+      "summary": "주제 고르기부터 쓰기, 첨삭, 평가, 보고서까지 한 화면에서 진행합니다. 인터넷 없이도 동작합니다.",
+      "detail": "",
+      "tech": "HTML · JavaScript",
+      "image": "images/works/essay.jpg",
+      "alt": "영어 에세이 첨삭 도구 화면. 누가 쓰는지 고르는 첫 단계",
+      "links": [],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "studycafe",
+      "group": "featured",
+      "title": "스터디카페 운영 시스템",
+      "kind": "앱 기획 · 프로토타입",
+      "summary": "QR 한 번으로 입실하고, 좌석과 스터디룸을 예약하며, 이용 시간을 자동으로 차감합니다.",
+      "detail": "",
+      "tech": "Next.js · Supabase",
+      "image": "images/works/studycafe.jpg",
+      "alt": "스터디카페 앱 프로토타입 화면. 좌석 현황과 입실 버튼이 있다",
+      "links": [],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "balance",
+      "group": "class",
+      "title": "저울 금고",
+      "kind": "수학 추리 게임",
+      "summary": "저울이 기운 모습을 보고 모양의 무게를 알아내 금고를 엽니다. 초급·중급·고급과 선생님 가이드가 있습니다.",
+      "detail": "",
+      "tech": "HTML · JavaScript",
+      "image": "images/works/balance.jpg",
+      "alt": "저울 금고 게임의 난이도 선택 화면",
+      "links": [],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "stop",
+      "group": "class",
+      "title": "0.1초 멈춰 챌린지",
+      "kind": "순발력 게임",
+      "summary": "목표 숫자에 딱 맞춰 버튼을 눌러 멈추는 게임입니다.",
+      "detail": "",
+      "tech": "HTML · JavaScript · 앱 설치 지원",
+      "image": "images/works/stop.jpg",
+      "alt": "0.1초 멈춰 챌린지의 숫자판과 시작 버튼",
+      "links": [],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "crossroad",
+      "group": "class",
+      "title": "갈림길",
+      "kind": "토론 수업 게임",
+      "summary": "자율주행차의 선택을 두고 이야기 나누는 게임입니다. 초등용과 중학생용, 인쇄해 쓰는 보드게임이 있습니다.",
+      "detail": "",
+      "tech": "HTML · JavaScript · 보드게임",
+      "image": "images/works/crossroad.jpg",
+      "alt": "갈림길 게임의 대상 선택 화면",
+      "links": [],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "rps",
+      "group": "class",
+      "title": "AI를 이겨라! 가위바위보",
+      "kind": "강당용 단체 게임",
+      "summary": "여러 명이 함께 AI와 가위바위보를 해서 마지막 몇 명을 가립니다.",
+      "detail": "",
+      "tech": "HTML · JavaScript",
+      "image": "images/works/rps.jpg",
+      "alt": "AI를 이겨라 가위바위보 화면",
+      "links": [],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "kiosk",
+      "group": "class",
+      "title": "키오스크 주문 연습",
+      "kind": "시니어 디지털 수업",
+      "summary": "실제 결제 없이 마음껏 눌러 보며 주문을 익힙니다. 처음 배우기와 직접 해보기 두 단계입니다.",
+      "detail": "",
+      "tech": "HTML · JavaScript",
+      "image": "images/works/kiosk.jpg",
+      "alt": "키오스크 주문 연습의 수업 선택 화면",
+      "links": [],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "forest",
+      "group": "class",
+      "title": "움직이는 사계절 숲",
+      "kind": "생태 수업 도구",
+      "summary": "학생이 만든 작품을 올리고 친구 작품을 함께 보는 수업 화면입니다.",
+      "detail": "",
+      "tech": "HTML · JavaScript · Python",
+      "image": "images/works/forest.jpg",
+      "alt": "움직이는 사계절 숲의 학생용과 강사용 선택 화면",
+      "links": [],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "cardnews",
+      "group": "class",
+      "title": "카드뉴스 제작기",
+      "kind": "강사용 도구",
+      "summary": "수업 사진과 활동 내용을 넣으면 카드뉴스와 소개 글을 만들어 줍니다.",
+      "detail": "",
+      "tech": "HTML · JavaScript · Python",
+      "image": "images/works/cardnews.jpg",
+      "alt": "카드뉴스 제작 화면. 사진과 활동 내용을 넣는 칸이 있다",
+      "links": [],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "aiclass",
+      "group": "class",
+      "title": "영드림아우름센터 AI 교실",
+      "kind": "센터 홈페이지 시안",
+      "summary": "수업을 찾고 일정과 준비물을 확인하는 화면입니다.",
+      "detail": "",
+      "tech": "HTML · CSS · JavaScript",
+      "image": "images/works/aiclass.jpg",
+      "alt": "영드림아우름센터 AI 교실의 수업 목록 화면",
+      "links": [],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "timer",
+      "group": "class",
+      "title": "수업 타이머",
+      "kind": "수업 도구",
+      "summary": "활동 시간을 큰 숫자로 보여 줍니다.",
+      "detail": "",
+      "tech": "HTML · JavaScript",
+      "image": "images/works/timer.jpg",
+      "alt": "5분이 표시된 수업 타이머",
+      "links": [],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "quiz-game",
+      "group": "code",
+      "title": "숲해설·환경교육 퀴즈 게임",
+      "kind": "",
+      "summary": "터미널에서 푸는 환경 퀴즈",
+      "detail": "",
+      "tech": "",
+      "image": "",
+      "alt": "",
+      "links": [
+        {
+          "label": "코드",
+          "url": "https://github.com/80gina/quiz-game"
+        }
+      ],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "mini-npu",
+      "group": "code",
+      "title": "Mini NPU 시뮬레이터",
+      "kind": "",
+      "summary": "AI 칩이 무늬를 알아보는 계산을 흉내 낸 프로그램",
+      "detail": "",
+      "tech": "",
+      "image": "",
+      "alt": "",
+      "links": [
+        {
+          "label": "코드",
+          "url": "https://github.com/80gina/mini-npu"
+        }
+      ],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "budget",
+      "group": "code",
+      "title": "나만의 용돈 기입장",
+      "kind": "",
+      "summary": "수입과 지출을 기록하고 모아 보는 프로그램",
+      "detail": "",
+      "tech": "",
+      "image": "",
+      "alt": "",
+      "links": [
+        {
+          "label": "코드",
+          "url": "https://github.com/80gina/allin/tree/main/M2-1"
+        }
+      ],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "mini-redis",
+      "group": "code",
+      "title": "미니 Redis",
+      "kind": "",
+      "summary": "데이터를 빠르게 저장하고, 오래된 것은 스스로 지우는 저장소",
+      "detail": "",
+      "tech": "",
+      "image": "",
+      "alt": "",
+      "links": [
+        {
+          "label": "코드",
+          "url": "https://github.com/80gina/allin/tree/main/M5-2"
+        }
+      ],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "mini-git",
+      "group": "code",
+      "title": "Mini Git",
+      "kind": "",
+      "summary": "파일의 변경 이력을 관리하는 도구",
+      "detail": "",
+      "tech": "",
+      "image": "",
+      "alt": "",
+      "links": [
+        {
+          "label": "코드",
+          "url": "https://github.com/80gina/allin/tree/main/M5-3"
+        }
+      ],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "booking",
+      "group": "code",
+      "title": "스터디카페 예약 서비스",
+      "kind": "",
+      "summary": "로그인하고 스터디룸을 예약하는 서버 프로그램",
+      "detail": "",
+      "tech": "",
+      "image": "",
+      "alt": "",
+      "links": [
+        {
+          "label": "코드",
+          "url": "https://github.com/80gina/allin/tree/main/M6-3"
+        }
+      ],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "workstation",
+      "group": "code",
+      "title": "개발자 작업실",
+      "kind": "",
+      "summary": "Docker로 띄운 숲해설 안내 페이지",
+      "detail": "",
+      "tech": "",
+      "image": "",
+      "alt": "",
+      "links": [
+        {
+          "label": "코드",
+          "url": "https://github.com/80gina/E1-1"
+        }
+      ],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "food-trend",
+      "group": "code",
+      "title": "팔도 밥상 트렌드",
+      "kind": "",
+      "summary": "향토음식 뉴스를 모아 AI로 요약하는 프로그램",
+      "detail": "",
+      "tech": "",
+      "image": "",
+      "alt": "",
+      "links": [],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "prompt-manager",
+      "group": "code",
+      "title": "레시피 프롬프트 관리자",
+      "kind": "",
+      "summary": "요리 콘텐츠용 AI 프롬프트를 저장하고 찾는 프로그램",
+      "detail": "",
+      "tech": "",
+      "image": "",
+      "alt": "",
+      "links": [],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "travel",
+      "group": "code",
+      "title": "국내 여행지 추천",
+      "kind": "",
+      "summary": "날짜를 넣으면 여행지와 맛집 보고서를 만드는 프로그램",
+      "detail": "",
+      "tech": "",
+      "image": "",
+      "alt": "",
+      "links": [],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "lesson-1",
+      "group": "lesson",
+      "title": "친구들아 지구를 지키자",
+      "kind": "경남대 늘봄 · 초등 환경",
+      "summary": "",
+      "detail": "",
+      "tech": "",
+      "image": "",
+      "alt": "",
+      "links": [],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "lesson-2",
+      "group": "lesson",
+      "title": "찾아가는 AI교실",
+      "kind": "경남 SW미래채움 · 초등",
+      "summary": "",
+      "detail": "",
+      "tech": "",
+      "image": "",
+      "alt": "",
+      "links": [],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "lesson-3",
+      "group": "lesson",
+      "title": "스마트 글락, 디지털로 잇는 우리",
+      "kind": "봉곡평생학습센터 · 디지털",
+      "summary": "",
+      "detail": "",
+      "tech": "",
+      "image": "",
+      "alt": "",
+      "links": [],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "lesson-4",
+      "group": "lesson",
+      "title": "우리 몸을 탐험해볼까요?",
+      "kind": "진주교대 늘봄",
+      "summary": "",
+      "detail": "",
+      "tech": "",
+      "image": "",
+      "alt": "",
+      "links": [],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "lesson-5",
+      "group": "lesson",
+      "title": "나의 꿈나래를 펼쳐라",
+      "kind": "RISE 늘봄",
+      "summary": "",
+      "detail": "",
+      "tech": "",
+      "image": "",
+      "alt": "",
+      "links": [],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "lesson-6",
+      "group": "lesson",
+      "title": "녹색소비",
+      "kind": "경상남도환경재단 · 환경",
+      "summary": "",
+      "detail": "",
+      "tech": "",
+      "image": "",
+      "alt": "",
+      "links": [],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "lesson-7",
+      "group": "lesson",
+      "title": "AI와 함께하는 인생 2막",
+      "kind": "AI 교육",
+      "summary": "",
+      "detail": "",
+      "tech": "",
+      "image": "",
+      "alt": "",
+      "links": [],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "studycafe-space",
+      "group": "space",
+      "title": "영드림스터디카페",
+      "kind": "운영 중",
+      "summary": "직접 운영하고 있는 스터디카페입니다. 예약과 입실을 돕는 프로그램도 직접 만들어 보고 있습니다.",
+      "detail": "",
+      "tech": "",
+      "image": "",
+      "alt": "",
+      "links": [],
+      "status": "published",
+      "visible": true
+    },
+    {
+      "id": "aureum-center",
+      "group": "space",
+      "title": "영드림아우름센터",
+      "kind": "운영 예정",
+      "summary": "환경 교육과 디지털·AI 교육을 함께하는 공간으로 준비하고 있습니다.",
+      "detail": "",
+      "tech": "",
+      "image": "",
+      "alt": "",
+      "links": [],
+      "status": "published",
+      "visible": true
+    }
+  ]
+}

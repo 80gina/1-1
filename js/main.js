@@ -96,25 +96,26 @@ window.addEventListener("scroll", renderScroll, { passive: true });
 $("#to-top").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
 /* ---------- 5. 스크롤 애니메이션 ---------- */
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver((entries) => {
+const observer = "IntersectionObserver" in window
+  ? new IntersectionObserver((entries) => {
     entries
       .filter((entry) => entry.isIntersecting)
       .forEach(({ target }) => {
         target.classList.add("visible");
         observer.unobserve(target);
       });
-  }, { threshold: REVEAL_THRESHOLD });
-  document.documentElement.classList.add("js");
-  $$(".reveal").forEach((element) => observer.observe(element));
-}
+  }, { threshold: REVEAL_THRESHOLD })
+  : null;
+
+const observeReveal = (root) => {
+  if (!observer) return;
+  root.querySelectorAll(".reveal:not(.visible)").forEach((element) => observer.observe(element));
+};
+
+if (observer) document.documentElement.classList.add("js");
+observeReveal(document);
 
 /* ---------- 6. GitHub 저장소 불러오기 ---------- */
-// 외부에서 온 글자는 HTML 로 해석되지 않게 바꾼다
-const escapeHtml = (text) =>
-  String(text).replace(/[&<>"']/g, (c) =>
-    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-
 const projectCard = ({ name, description, language, stargazers_count: stars, html_url: url }) => `
   <article class="project card">
     <h3><a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(name)}</a></h3>
@@ -245,6 +246,26 @@ const typeText = (text, element, index = 0) => {
   if (index < text.length) setTimeout(() => typeText(text, element, index + 1), 90);
 };
 
+/* ---------- 9. 작업물과 포스터 (data/content.json) ---------- */
+const startContent = async () => {
+  const status = $("#content-status");
+  try {
+    const { design, items } = await loadContent();
+    const asked = new URLSearchParams(window.location.search).get("design");
+    showPoster(asked ?? design, items);
+    $$("[data-design]").forEach((button) => {
+      button.addEventListener("click", () => showPoster(button.dataset.design, items));
+    });
+    renderGroups(document, items);
+    observeReveal(document);
+    // 카드가 생기면 높이가 달라지므로, 주소에 #이 있으면 그 자리로 다시 간다
+    if (window.location.hash) $(window.location.hash)?.scrollIntoView();
+  } catch (error) {
+    console.warn("작업물을 불러오지 못했습니다:", error.message);
+    status.textContent = "작업물을 불러올 수 없습니다. 잠시 뒤 새로고침해 주세요.";
+  }
+};
+
 /* ---------- 시작 ---------- */
 renderTheme();
 renderMenu();
@@ -253,3 +274,4 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   typeText(TYPING_TEXT, $("#typing"));
 }
 loadProjects();
+startContent();

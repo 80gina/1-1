@@ -6,6 +6,9 @@
   <meta name="description" content="AI·디지털과 기후·생태를 가르치는 창원의 강사 김진아입니다. 강의 분야, 경력, 문의 안내.">
   <title>김진아 강사 | AI·디지털 교육, 기후·생태 교육</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/poster.css">
+  <script src="js/content.js" defer></script>
+  <script src="js/poster.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body id="top">
@@ -37,6 +40,12 @@
           <a class="button" href="#contact">강의 문의하기</a>
           <a class="button button--outline" href="#career">경력 보기</a>
         </div>
+        <div class="designs" role="group" aria-label="첫 화면 모양 고르기">
+          <button type="button" class="filter" data-design="1">1안 · 그림 이력서</button>
+          <button type="button" class="filter" data-design="2">2안 · 인물 포스터</button>
+          <button type="button" class="filter" data-design="3">3안 · 잡지형</button>
+        </div>
+        <div id="poster"></div>
       </div>
     </section>
 
@@ -63,18 +72,9 @@
           </div>
         </article>
 
-        <h3 class="spaces__title reveal">운영하는 공간</h3>
-        <div class="spaces">
-          <article class="card reveal">
-            <span class="badge">운영 중</span>
-            <h4>영드림스터디카페</h4>
-            <p>직접 운영하고 있는 스터디카페입니다. 예약과 입실을 돕는 프로그램도 직접 만들어 보고 있습니다.</p>
-          </article>
-          <article class="card reveal">
-            <span class="badge badge--soon">운영 예정</span>
-            <h4>영드림아우름센터</h4>
-            <p>환경 교육과 디지털·AI 교육을 함께하는 공간으로 준비하고 있습니다.</p>
-          </article>
+        <div class="group">
+          <h3 class="spaces__title reveal">운영하는 공간</h3>
+          <div class="spaces" id="space-list"></div>
         </div>
       </div>
     </section>
@@ -106,16 +106,10 @@
           </li>
         </ul>
 
-        <h3 class="lessons__title reveal">수업 프로그램</h3>
-        <ul class="lessons reveal">
-          <li class="card"><b>친구들아 지구를 지키자</b><span>경남대 늘봄 · 초등 환경</span></li>
-          <li class="card"><b>찾아가는 AI교실</b><span>경남 SW미래채움 · 초등</span></li>
-          <li class="card"><b>스마트 글락, 디지털로 잇는 우리</b><span>봉곡평생학습센터 · 디지털</span></li>
-          <li class="card"><b>우리 몸을 탐험해볼까요?</b><span>진주교대 늘봄</span></li>
-          <li class="card"><b>나의 꿈나래를 펼쳐라</b><span>RISE 늘봄</span></li>
-          <li class="card"><b>녹색소비</b><span>경상남도환경재단 · 환경</span></li>
-          <li class="card"><b>AI와 함께하는 인생 2막</b><span>AI 교육</span></li>
-        </ul>
+        <div class="group">
+          <h3 class="lessons__title reveal">수업 프로그램</h3>
+          <ul class="lessons reveal" id="lesson-list"></ul>
+        </div>
       </div>
     </section>
 
@@ -188,168 +182,19 @@
       <div class="container">
         <h2 class="section__title reveal">작업물</h2>
         <p class="section__lead reveal">교육과정 프로젝트로, 그리고 수업에 쓰려고 만든 앱입니다.</p>
-        <div class="works">
-          <article class="work card reveal">
-            <img src="images/works/mindily.jpg" width="640" height="400" loading="lazy" alt="Mindily 첫 화면. 오늘 마음이 어떤지 묻고 일기 쓰기 버튼이 있다">
-            <div class="work__body">
-              <em>코디세이 최종 프로젝트 · 3인 팀 개발 담당</em>
-              <h3>Mindily · AI 감정 코치</h3>
-              <p>일기를 쓰면 AI가 감정을 읽고, 출처가 있는 회복 활동까지 이어 줍니다.</p>
-              <small>Python · FastAPI · 감정 분류 모델 · RAG</small>
-              <div class="work__links"><a href="https://yellowmug-mindily.hf.space" target="_blank" rel="noopener">써 보기 ↗</a><a href="https://github.com/80gina/MM" target="_blank" rel="noopener">코드 ↗</a></div>
-            </div>
-          </article>
-          <article class="work card reveal">
-            <img src="images/works/jecheol.jpg" width="640" height="400" loading="lazy" alt="제철밥상 플래너 화면. 음식을 입력하는 칸과 조건 선택 버튼이 있다">
-            <div class="work__body">
-              <em>코디세이 AI Agent 프로젝트</em>
-              <h3>제철밥상 플래너 · AI 비서</h3>
-              <p>만들 음식을 말하면, 필요한 재료를 지금 사도 되는 값인지 알려 줍니다.</p>
-              <small>FastAPI · 가격 시계열 분석 · 생성형 AI</small>
-              <div class="work__links"><a href="https://jecheol-ai-secretary.vercel.app" target="_blank" rel="noopener">써 보기 ↗</a></div>
-            </div>
-          </article>
-          <article class="work card reveal">
-            <img src="images/works/websl.jpg" width="640" height="400" loading="lazy" alt="수업 설계소 첫 화면. 설계 시작하기 버튼이 있다">
-            <div class="work__body">
-              <em>강사용 AI 도구</em>
-              <h3>수업 설계소</h3>
-              <p>수강생 인원과 시간을 알려 주면 요리교실 진행표, 준비물, 강사 멘트를 만들어 줍니다.</p>
-              <small>웹 · 생성형 AI</small>
-              <div class="work__links"><a href="https://web-s-one.vercel.app" target="_blank" rel="noopener">써 보기 ↗</a></div>
-            </div>
-          </article>
-          <article class="work card reveal">
-            <img src="images/works/emotion-map.jpg" width="640" height="400" loading="lazy" alt="감정 맵 탐험대 첫 화면. 여러 감정 게임을 고를 수 있다">
-            <div class="work__body">
-              <em>수업용 웹게임</em>
-              <h3>감정 맵 탐험대</h3>
-              <p>감정 카드와 표정으로 마음을 알아보는 놀이와 안전·교통 미니게임 8가지를 담았습니다.</p>
-              <small>HTML · CSS · JavaScript</small>
-              <div class="work__links"><a href="https://web-0926wwcb4za4.skywork.website/?v=11" target="_blank" rel="noopener">놀아 보기 ↗</a></div>
-            </div>
-          </article>
-          <article class="work card reveal">
-            <img src="images/works/essay.jpg" width="640" height="400" loading="lazy" alt="영어 에세이 첨삭 도구 화면. 누가 쓰는지 고르는 첫 단계">
-            <div class="work__body">
-              <em>영작 수업 도구</em>
-              <h3>영어 에세이 첨삭 아틀리에</h3>
-              <p>주제 고르기부터 쓰기, 첨삭, 평가, 보고서까지 한 화면에서 진행합니다. 인터넷 없이도 동작합니다.</p>
-              <small>HTML · JavaScript</small>
-              <div class="work__links"><span>공개 주소 준비 중</span></div>
-            </div>
-          </article>
-          <article class="work card reveal">
-            <img src="images/works/studycafe.jpg" width="640" height="400" loading="lazy" alt="스터디카페 앱 프로토타입 화면. 좌석 현황과 입실 버튼이 있다">
-            <div class="work__body">
-              <em>앱 기획 · 프로토타입</em>
-              <h3>스터디카페 운영 시스템</h3>
-              <p>QR 한 번으로 입실하고, 좌석과 스터디룸을 예약하며, 이용 시간을 자동으로 차감합니다.</p>
-              <small>Next.js · Supabase</small>
-              <div class="work__links"><span>공개 주소 준비 중</span></div>
-            </div>
-          </article>
+        <div id="content-status" class="status" role="status"></div>
+        <div class="group">
+          <div class="works" id="featured-list"></div>
         </div>
-
-        <h3 class="works__sub reveal">수업용 게임과 도구</h3>
-        <p class="section__lead reveal">교실에서 바로 쓰려고 만든 것들입니다.</p>
-        <div class="works">
-          <article class="work card reveal">
-            <img src="images/works/balance.jpg" width="640" height="400" loading="lazy" alt="저울 금고 게임의 난이도 선택 화면">
-            <div class="work__body">
-              <em>수학 추리 게임</em>
-              <h3>저울 금고</h3>
-              <p>저울이 기운 모습을 보고 모양의 무게를 알아내 금고를 엽니다. 초급·중급·고급과 선생님 가이드가 있습니다.</p>
-              <small>HTML · JavaScript</small>
-            </div>
-          </article>
-          <article class="work card reveal">
-            <img src="images/works/stop.jpg" width="640" height="400" loading="lazy" alt="0.1초 멈춰 챌린지의 숫자판과 시작 버튼">
-            <div class="work__body">
-              <em>순발력 게임</em>
-              <h3>0.1초 멈춰 챌린지</h3>
-              <p>목표 숫자에 딱 맞춰 버튼을 눌러 멈추는 게임입니다.</p>
-              <small>HTML · JavaScript · 앱 설치 지원</small>
-            </div>
-          </article>
-          <article class="work card reveal">
-            <img src="images/works/crossroad.jpg" width="640" height="400" loading="lazy" alt="갈림길 게임의 대상 선택 화면">
-            <div class="work__body">
-              <em>토론 수업 게임</em>
-              <h3>갈림길</h3>
-              <p>자율주행차의 선택을 두고 이야기 나누는 게임입니다. 초등용과 중학생용, 인쇄해 쓰는 보드게임이 있습니다.</p>
-              <small>HTML · JavaScript · 보드게임</small>
-            </div>
-          </article>
-          <article class="work card reveal">
-            <img src="images/works/rps.jpg" width="640" height="400" loading="lazy" alt="AI를 이겨라 가위바위보 화면">
-            <div class="work__body">
-              <em>강당용 단체 게임</em>
-              <h3>AI를 이겨라! 가위바위보</h3>
-              <p>여러 명이 함께 AI와 가위바위보를 해서 마지막 몇 명을 가립니다.</p>
-              <small>HTML · JavaScript</small>
-            </div>
-          </article>
-          <article class="work card reveal">
-            <img src="images/works/kiosk.jpg" width="640" height="400" loading="lazy" alt="키오스크 주문 연습의 수업 선택 화면">
-            <div class="work__body">
-              <em>시니어 디지털 수업</em>
-              <h3>키오스크 주문 연습</h3>
-              <p>실제 결제 없이 마음껏 눌러 보며 주문을 익힙니다. 처음 배우기와 직접 해보기 두 단계입니다.</p>
-              <small>HTML · JavaScript</small>
-            </div>
-          </article>
-          <article class="work card reveal">
-            <img src="images/works/forest.jpg" width="640" height="400" loading="lazy" alt="움직이는 사계절 숲의 학생용과 강사용 선택 화면">
-            <div class="work__body">
-              <em>생태 수업 도구</em>
-              <h3>움직이는 사계절 숲</h3>
-              <p>학생이 만든 작품을 올리고 친구 작품을 함께 보는 수업 화면입니다.</p>
-              <small>HTML · JavaScript · Python</small>
-            </div>
-          </article>
-          <article class="work card reveal">
-            <img src="images/works/cardnews.jpg" width="640" height="400" loading="lazy" alt="카드뉴스 제작 화면. 사진과 활동 내용을 넣는 칸이 있다">
-            <div class="work__body">
-              <em>강사용 도구</em>
-              <h3>카드뉴스 제작기</h3>
-              <p>수업 사진과 활동 내용을 넣으면 카드뉴스와 소개 글을 만들어 줍니다.</p>
-              <small>HTML · JavaScript · Python</small>
-            </div>
-          </article>
-          <article class="work card reveal">
-            <img src="images/works/aiclass.jpg" width="640" height="400" loading="lazy" alt="영드림아우름센터 AI 교실의 수업 목록 화면">
-            <div class="work__body">
-              <em>센터 홈페이지 시안</em>
-              <h3>영드림아우름센터 AI 교실</h3>
-              <p>수업을 찾고 일정과 준비물을 확인하는 화면입니다.</p>
-              <small>HTML · CSS · JavaScript</small>
-            </div>
-          </article>
-          <article class="work card reveal">
-            <img src="images/works/timer.jpg" width="640" height="400" loading="lazy" alt="5분이 표시된 수업 타이머">
-            <div class="work__body">
-              <em>수업 도구</em>
-              <h3>수업 타이머</h3>
-              <p>활동 시간을 큰 숫자로 보여 줍니다.</p>
-              <small>HTML · JavaScript</small>
-            </div>
-          </article>
+        <div class="group">
+          <h3 class="works__sub reveal">수업용 게임과 도구</h3>
+          <p class="section__lead reveal">교실에서 바로 쓰려고 만든 것들입니다.</p>
+          <div class="works" id="class-list"></div>
         </div>
-
-        <h3 class="works__sub reveal">공부하며 만든 프로그램</h3>
-        <ul class="programs reveal">
-          <li><b>숲해설·환경교육 퀴즈 게임</b><span>터미널에서 푸는 환경 퀴즈</span><a href="https://github.com/80gina/quiz-game" target="_blank" rel="noopener">코드 ↗</a></li>
-          <li><b>Mini NPU 시뮬레이터</b><span>AI 칩이 무늬를 알아보는 계산을 흉내 낸 프로그램</span><a href="https://github.com/80gina/mini-npu" target="_blank" rel="noopener">코드 ↗</a></li>
-          <li><b>나만의 용돈 기입장</b><span>수입과 지출을 기록하고 모아 보는 프로그램</span><a href="https://github.com/80gina/allin/tree/main/M2-1" target="_blank" rel="noopener">코드 ↗</a></li>
-          <li><b>미니 Redis</b><span>데이터를 빠르게 저장하고, 오래된 것은 스스로 지우는 저장소</span><a href="https://github.com/80gina/allin/tree/main/M5-2" target="_blank" rel="noopener">코드 ↗</a></li>
-          <li><b>Mini Git</b><span>파일의 변경 이력을 관리하는 도구</span><a href="https://github.com/80gina/allin/tree/main/M5-3" target="_blank" rel="noopener">코드 ↗</a></li>
-          <li><b>스터디카페 예약 서비스</b><span>로그인하고 스터디룸을 예약하는 서버 프로그램</span><a href="https://github.com/80gina/allin/tree/main/M6-3" target="_blank" rel="noopener">코드 ↗</a></li>
-          <li><b>개발자 작업실</b><span>Docker로 띄운 숲해설 안내 페이지</span><a href="https://github.com/80gina/E1-1" target="_blank" rel="noopener">코드 ↗</a></li>
-          <li><b>팔도 밥상 트렌드</b><span>향토음식 뉴스를 모아 AI로 요약하는 프로그램</span></li>
-          <li><b>레시피 프롬프트 관리자</b><span>요리 콘텐츠용 AI 프롬프트를 저장하고 찾는 프로그램</span></li>
-          <li><b>국내 여행지 추천</b><span>날짜를 넣으면 여행지와 맛집 보고서를 만드는 프로그램</span></li>
-        </ul>
+        <div class="group">
+          <h3 class="works__sub reveal">공부하며 만든 프로그램</h3>
+          <ul class="programs reveal" id="code-list"></ul>
+        </div>
 
         <h3 class="works__sub reveal">GitHub 저장소</h3>
         <p class="section__lead reveal">공부하며 만든 코드를 GitHub에서 바로 불러옵니다.</p>
