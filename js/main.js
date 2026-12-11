@@ -8,7 +8,7 @@ const REVEAL_THRESHOLD = 0.2;  // 요소가 20% 보이면 나타난다
 const MAX_PROJECTS = 12;
 const TYPING_TEXT = "어려운 기술을 쉬운 말로 바꿔 드립니다.";
 // 문의를 받을 이메일. 적어 두면 보내기를 누를 때 방문자의 메일 앱이 열린다
-const CONTACT_EMAIL = "";
+const CONTACT_EMAIL = "yellow_mug@naver.com";
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => document.querySelectorAll(selector);

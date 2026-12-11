@@ -38,7 +38,7 @@ const thumbs = (items, count) => items
   .filter((i) => i.image && (i.group === "featured" || i.group === "class"))
   .slice(0, count)
   .map((i) => `<a class="p-thumb" href="${detailUrl(i)}">
-      <img src="${escapeHtml(i.image)}" width="640" height="400" alt="">
+      <img src="${escapeHtml(i.image)}" width="640" height="400" alt="${escapeHtml(i.alt || `${i.title} 화면`)}">
       <span>${escapeHtml(i.title)}</span></a>`)
   .join("");
 
@@ -127,7 +127,7 @@ const posterTwo = (items) => `
         <h2>누구를 만나나요</h2>
         <div class="p2-map">
           <span>유아</span><span>초등·중등</span>
-          <img src="${PHOTO}" width="600" height="750" alt="">
+          <img src="${PHOTO}" width="600" height="750" alt="김진아 강사 사진">
           <span>성인</span><span>시니어</span>
         </div>
       </a>
