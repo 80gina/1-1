@@ -6,7 +6,9 @@ const SCROLL_TOP_AT = 300;     // 이만큼(px) 내려가면 '맨 위로' 버튼
 const HEADER_COLOR_AT = 60;    // 이만큼(px) 내려가면 메뉴 배경색이 생긴다
 const REVEAL_THRESHOLD = 0.2;  // 요소가 20% 보이면 나타난다
 const MAX_PROJECTS = 12;
-const TYPING_TEXT = "배우면서 가르칩니다.";
+const TYPING_TEXT = "어려운 기술을 쉬운 말로 바꿔 드립니다.";
+// 문의를 받을 이메일. 적어 두면 보내기를 누를 때 방문자의 메일 앱이 열린다
+const CONTACT_EMAIL = "";
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => document.querySelectorAll(selector);
@@ -225,20 +227,19 @@ $("#contact-form").addEventListener("submit", (event) => {
     $(`#${firstWrong[0]}`).focus();
     return;
   }
-  event.target.reset();
-  $("#form-success").textContent = "문의가 확인되었습니다. 감사합니다! (연습용이라 전송되지는 않습니다)";
+  if (!CONTACT_EMAIL) {
+    // 받을 주소가 없으면 보냈다고 말하지 않는다
+    $("#form-success").textContent = "입력은 확인했습니다. 다만 전송 기능을 준비 중이라 아직 전달되지 않습니다.";
+    return;
+  }
+  const [name, email, message] = FIELDS.map((field) => $(`#${field}`).value.trim());
+  const subject = encodeURIComponent(`[강의 문의] ${name}`);
+  const body = encodeURIComponent(`${message}\n\n답장 받을 이메일: ${email}`);
+  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+  $("#form-success").textContent = "메일 앱이 열리면 '보내기'를 눌러 주세요. 감사합니다!";
 });
 
-/* ---------- 8. 방탈출 퀴즈 ---------- */
-$("#quiz-choices").addEventListener("click", ({ target }) => {
-  const button = target.closest("[data-answer]");
-  if (!button) return;
-  $("#quiz-result").textContent = button.dataset.answer === "345"
-    ? "🔓 열렸습니다! 세모 3, 네모 4, 오각형 5."
-    : "🔒 아직 잠겨 있어요. 꼭짓점을 다시 세어 보세요.";
-});
-
-/* ---------- 9. 타자기 효과 ---------- */
+/* ---------- 8. 타자기 효과 ---------- */
 const typeText = (text, element, index = 0) => {
   element.textContent = text.slice(0, index);
   if (index < text.length) setTimeout(() => typeText(text, element, index + 1), 90);
