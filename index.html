@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="영드림아우름센터 강사 김진아의 소개와 프로젝트">
+  <title>김진아 | 영드림아우름센터 강사 소개</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+  <header class="header">
+    <nav class="nav container" aria-label="주 메뉴">
+      <a class="nav__logo" href="#top">김진아</a>
+      <ul class="nav__menu" id="nav-menu">
+        <li><a class="nav__link" href="#about">소개</a></li>
+        <li><a class="nav__link" href="#skills">기술</a></li>
+        <li><a class="nav__link" href="#projects">프로젝트</a></li>
+        <li><a class="nav__link" href="#event">퀴즈</a></li>
+        <li><a class="nav__link" href="#contact">문의</a></li>
+      </ul>
+      <div class="nav__buttons">
+        <button type="button" class="icon-button" id="theme-toggle" aria-label="어두운 화면으로 바꾸기">🌙</button>
+        <button type="button" class="icon-button nav__hamburger" id="menu-toggle"
+                aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="container">
+        <p class="hero__hello">안녕하세요, 영드림아우름센터 강사</p>
+        <h1 class="hero__name">김진아입니다</h1>
+        <p class="hero__typing"><span id="typing" aria-live="off">배우면서 가르칩니다.</span></p>
+        <div class="hero__actions">
+          <a class="button" href="#projects">프로젝트 보기</a>
+          <a class="button button--outline" href="#contact">문의하기</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section__title reveal">소개</h2>
+        <article class="about card reveal">
+          <img class="about__photo" src="images/profile.svg" width="180" height="180"
+               alt="책을 펼쳐 든 강사를 그린 프로필 그림">
+          <div>
+            <p>디지털 도구가 낯선 분도 직접 만들어 볼 수 있게, 쉬운 말과 비유로 설명합니다.</p>
+            <p>지금은 코디세이 AI/SW Basic 과정을 하면서 웹, 파이썬, 리눅스를 연습하고 있습니다.
+               여기서 배운 것을 수업 자료로 바꾸는 것이 목표입니다.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="skills">
+      <div class="container">
+        <h2 class="section__title reveal">기술</h2>
+        <p class="section__lead reveal">과정에서 직접 써 본 것들입니다.</p>
+        <ul class="skills reveal">
+          <li class="skill card"><strong>웹</strong><span>HTML, CSS, JavaScript</span></li>
+          <li class="skill card"><strong>파이썬</strong><span>콘솔 프로그램, FastAPI</span></li>
+          <li class="skill card"><strong>데이터</strong><span>SQL, SQLite</span></li>
+          <li class="skill card"><strong>도구</strong><span>Git, GitHub, Docker, 리눅스</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <h2 class="section__title reveal">프로젝트</h2>
+        <p class="section__lead reveal">GitHub에 공개한 저장소를 불러옵니다.</p>
+        <div class="filters" id="filters" role="group" aria-label="언어로 골라 보기"></div>
+        <div id="project-status" class="status" aria-live="polite"></div>
+        <div id="project-list" class="projects"></div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="event">
+      <div class="container">
+        <h2 class="section__title reveal">방탈출 퀴즈 맛보기</h2>
+        <p class="section__lead reveal">센터에서 여는 방탈출형 이벤트의 문제 하나를 미리 풀어 보세요.</p>
+        <article class="quiz card reveal">
+          <img class="quiz__image" src="images/quiz-lock.svg" width="240" height="150"
+               alt="자물쇠 위에 세모, 네모, 오각형이 차례로 그려진 문제 그림">
+          <p>세모, 네모, 오각형의 <b>꼭짓점 수</b>를 차례로 쓰면 자물쇠가 열립니다. 비밀번호는?</p>
+          <div class="quiz__choices" id="quiz-choices">
+            <button type="button" class="button button--outline" data-answer="123">123</button>
+            <button type="button" class="button button--outline" data-answer="345">345</button>
+            <button type="button" class="button button--outline" data-answer="456">456</button>
+          </div>
+          <p class="quiz__result" id="quiz-result" aria-live="polite"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <h2 class="section__title reveal">문의</h2>
+        <p class="section__lead reveal">연습용 폼이라 실제로 전송되지는 않습니다.</p>
+        <form class="form card reveal" id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">이름</label>
+            <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error">
+            <p class="field__error" id="name-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="email">이메일</label>
+            <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error">
+            <p class="field__error" id="email-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="message">메시지</label>
+            <textarea id="message" name="message" rows="5" aria-describedby="message-error"></textarea>
+            <p class="field__error" id="message-error" aria-live="polite"></p>
+          </div>
+          <button type="submit" class="button">보내기</button>
+          <p class="form__success" id="form-success" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© 2026 김진아</p>
+      <a href="https://github.com/80gina" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+
+  <button type="button" class="to-top" id="to-top" aria-label="맨 위로">↑</button>
+</body>
+</html>

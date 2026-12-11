@@ -1,0 +1,254 @@
+// 흐름: 사용자 이벤트 → 상태(state) 변경 → 화면 다시 그리기(render)
+
+const GITHUB_USER = "80gina";
+const API_URL = `https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=100`;
+const SCROLL_TOP_AT = 300;     // 이만큼(px) 내려가면 '맨 위로' 버튼이 보인다
+const HEADER_COLOR_AT = 60;    // 이만큼(px) 내려가면 메뉴 배경색이 생긴다
+const REVEAL_THRESHOLD = 0.2;  // 요소가 20% 보이면 나타난다
+const MAX_PROJECTS = 12;
+const TYPING_TEXT = "배우면서 가르칩니다.";
+
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => document.querySelectorAll(selector);
+
+// localStorage 를 못 쓰는 환경에서도 페이지가 멈추지 않게 감싼다
+const loadTheme = () => {
+  try {
+    return localStorage.getItem("theme");
+  } catch {
+    return null;
+  }
+};
+const saveTheme = (theme) => {
+  try {
+    localStorage.setItem("theme", theme);
+  } catch {
+    // 저장을 못 해도 화면 전환은 된다
+  }
+};
+
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+const state = {
+  theme: loadTheme() ?? (systemDark.matches ? "dark" : "light"),
+  menuOpen: false,
+  projects: { status: "loading", repos: [], filter: "전체" },
+};
+
+/* ---------- 1. 다크 모드 ---------- */
+const renderTheme = () => {
+  const dark = state.theme === "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  const button = $("#theme-toggle");
+  button.textContent = dark ? "☀️" : "🌙";
+  button.setAttribute("aria-label", dark ? "밝은 화면으로 바꾸기" : "어두운 화면으로 바꾸기");
+};
+
+$("#theme-toggle").addEventListener("click", () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  saveTheme(state.theme);
+  renderTheme();
+});
+
+// 직접 고른 적이 없으면 컴퓨터 설정을 따라간다
+systemDark.addEventListener("change", ({ matches }) => {
+  if (loadTheme() === null) {
+    state.theme = matches ? "dark" : "light";
+    renderTheme();
+  }
+});
+
+/* ---------- 2. 햄버거 메뉴 ---------- */
+const renderMenu = () => {
+  $("#nav-menu").classList.toggle("active", state.menuOpen);
+  const button = $("#menu-toggle");
+  button.setAttribute("aria-expanded", String(state.menuOpen));
+  button.setAttribute("aria-label", state.menuOpen ? "메뉴 닫기" : "메뉴 열기");
+  button.textContent = state.menuOpen ? "✕" : "☰";
+};
+
+$("#menu-toggle").addEventListener("click", () => {
+  state.menuOpen = !state.menuOpen;
+  renderMenu();
+});
+
+/* ---------- 3. 부드러운 스크롤 ---------- */
+$$('a[href^="#"]').forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const target = $(link.getAttribute("href"));
+    if (!target) return;
+    event.preventDefault();
+    state.menuOpen = false;
+    renderMenu();
+    target.scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+/* ---------- 4. 스크롤: 메뉴 배경색, 맨 위로 버튼 ---------- */
+const renderScroll = () => {
+  $(".header").classList.toggle("scrolled", window.scrollY >= HEADER_COLOR_AT);
+  $("#to-top").classList.toggle("show", window.scrollY >= SCROLL_TOP_AT);
+};
+
+window.addEventListener("scroll", renderScroll, { passive: true });
+$("#to-top").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+/* ---------- 5. 스크롤 애니메이션 ---------- */
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries
+      .filter((entry) => entry.isIntersecting)
+      .forEach(({ target }) => {
+        target.classList.add("visible");
+        observer.unobserve(target);
+      });
+  }, { threshold: REVEAL_THRESHOLD });
+  document.documentElement.classList.add("js");
+  $$(".reveal").forEach((element) => observer.observe(element));
+}
+
+/* ---------- 6. GitHub 저장소 불러오기 ---------- */
+// 외부에서 온 글자는 HTML 로 해석되지 않게 바꾼다
+const escapeHtml = (text) =>
+  String(text).replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+const projectCard = ({ name, description, language, stargazers_count: stars, html_url: url }) => `
+  <article class="project card">
+    <h3><a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(name)}</a></h3>
+    <p>${escapeHtml(description ?? "설명이 없는 저장소입니다.")}</p>
+    <div class="project__meta">
+      <span>${escapeHtml(language ?? "기타")}</span>
+      <span>⭐ ${Number(stars)}</span>
+    </div>
+  </article>`;
+
+const renderProjects = () => {
+  const { status, repos, filter } = state.projects;
+  const box = $("#project-status");
+  const list = $("#project-list");
+  const filters = $("#filters");
+  list.innerHTML = "";
+  filters.innerHTML = "";
+
+  if (status === "loading") {
+    box.innerHTML = '<div class="spinner"></div><p>로딩 중...</p>';
+    return;
+  }
+  if (status === "error") {
+    box.innerHTML = `<p>프로젝트를 불러올 수 없습니다.</p>
+      <button type="button" class="button" id="retry">다시 시도</button>`;
+    $("#retry").addEventListener("click", loadProjects);
+    return;
+  }
+  if (repos.length === 0) {
+    box.innerHTML = "<p>표시할 프로젝트가 없습니다.</p>";
+    return;
+  }
+
+  box.innerHTML = "";
+  const languages = ["전체", ...new Set(repos.map(({ language }) => language ?? "기타"))];
+  filters.innerHTML = languages
+    .map((language) => `<button type="button" class="filter${language === filter ? " active" : ""}"
+      aria-pressed="${language === filter}" data-language="${escapeHtml(language)}">${escapeHtml(language)}</button>`)
+    .join("");
+
+  list.innerHTML = repos
+    .filter(({ language }) => filter === "전체" || (language ?? "기타") === filter)
+    .slice(0, MAX_PROJECTS)
+    .map(projectCard)
+    .join("");
+};
+
+const loadProjects = async () => {
+  state.projects = { status: "loading", repos: [], filter: "전체" };
+  renderProjects();
+  try {
+    const response = await fetch(API_URL);
+    // 요청 한도(시간당 60회)를 넘으면 403 이 온다
+    if (!response.ok) throw new Error(`GitHub 응답 ${response.status}`);
+    const data = await response.json();
+    state.projects.repos = data.filter(({ fork }) => !fork);
+    state.projects.status = "success";
+  } catch (error) {
+    console.warn("프로젝트를 불러오지 못했습니다:", error.message);
+    state.projects.status = "error";
+  }
+  renderProjects();
+};
+
+$("#filters").addEventListener("click", ({ target }) => {
+  const button = target.closest("[data-language]");
+  if (!button) return;
+  state.projects.filter = button.dataset.language;
+  renderProjects();
+});
+
+/* ---------- 7. 문의 폼 검사 ---------- */
+const FIELDS = ["name", "email", "message"];
+
+const checkField = (field, value) => {
+  const text = value.trim();
+  if (field === "name") return text ? "" : "이름을 입력해 주세요.";
+  if (field === "email") {
+    if (!text) return "이메일을 입력해 주세요.";
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text) ? "" : "이메일 형식이 올바르지 않습니다. 예: name@example.com";
+  }
+  return text ? "" : "메시지를 입력해 주세요.";
+};
+
+const renderField = (field, message) => {
+  const input = $(`#${field}`);
+  $(`#${field}-error`).textContent = message;
+  input.closest(".field").classList.toggle("invalid", message !== "");
+  input.setAttribute("aria-invalid", String(message !== ""));
+};
+
+FIELDS.forEach((field) => {
+  $(`#${field}`).addEventListener("input", ({ target }) => {
+    $("#form-success").textContent = "";
+    // 이미 오류가 보이는 칸은 고치는 즉시 다시 검사한다
+    if (target.closest(".field").classList.contains("invalid")) {
+      renderField(field, checkField(field, target.value));
+    }
+  });
+});
+
+$("#contact-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const errors = FIELDS.map((field) => [field, checkField(field, $(`#${field}`).value)]);
+  errors.forEach(([field, message]) => renderField(field, message));
+
+  const firstWrong = errors.find(([, message]) => message !== "");
+  if (firstWrong) {
+    $("#form-success").textContent = "";
+    $(`#${firstWrong[0]}`).focus();
+    return;
+  }
+  event.target.reset();
+  $("#form-success").textContent = "문의가 확인되었습니다. 감사합니다! (연습용이라 전송되지는 않습니다)";
+});
+
+/* ---------- 8. 방탈출 퀴즈 ---------- */
+$("#quiz-choices").addEventListener("click", ({ target }) => {
+  const button = target.closest("[data-answer]");
+  if (!button) return;
+  $("#quiz-result").textContent = button.dataset.answer === "345"
+    ? "🔓 열렸습니다! 세모 3, 네모 4, 오각형 5."
+    : "🔒 아직 잠겨 있어요. 꼭짓점을 다시 세어 보세요.";
+});
+
+/* ---------- 9. 타자기 효과 ---------- */
+const typeText = (text, element, index = 0) => {
+  element.textContent = text.slice(0, index);
+  if (index < text.length) setTimeout(() => typeText(text, element, index + 1), 90);
+};
+
+/* ---------- 시작 ---------- */
+renderTheme();
+renderMenu();
+renderScroll();
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  typeText(TYPING_TEXT, $("#typing"));
+}
+loadProjects();
