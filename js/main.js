@@ -248,9 +248,6 @@ const typeText = (text, element, index = 0) => {
 
 /* ---------- 9. 작업물과 포스터 (data/content.json) ---------- */
 const startContent = async () => {
-  // 작업물을 못 불러와도 태그와 경력 막대는 보이게 먼저 그린다
-  fillChips(document);
-  drawBars(document);
   const status = $("#content-status");
   try {
     const { design, items } = await loadContent();

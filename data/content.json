@@ -11,7 +11,6 @@
       "tech": "Python · FastAPI · 감정 분류 모델 · RAG",
       "image": "images/works/mindily.jpg",
       "alt": "Mindily 첫 화면. 오늘 마음이 어떤지 묻고 일기 쓰기 버튼이 있다",
-      "tags": "",
       "links": [
         {
           "label": "써 보기",
@@ -35,7 +34,6 @@
       "tech": "FastAPI · 가격 시계열 분석 · 생성형 AI",
       "image": "images/works/jecheol.jpg",
       "alt": "제철밥상 플래너 화면. 음식을 입력하는 칸과 조건 선택 버튼이 있다",
-      "tags": "",
       "links": [
         {
           "label": "써 보기",
@@ -55,7 +53,6 @@
       "tech": "웹 · 생성형 AI",
       "image": "images/works/websl.jpg",
       "alt": "수업 설계소 첫 화면. 설계 시작하기 버튼이 있다",
-      "tags": "",
       "links": [
         {
           "label": "써 보기",
@@ -75,7 +72,6 @@
       "tech": "HTML · CSS · JavaScript",
       "image": "images/works/emotion-map.jpg",
       "alt": "감정 맵 탐험대 첫 화면. 여러 감정 게임을 고를 수 있다",
-      "tags": "",
       "links": [
         {
           "label": "놀아 보기",
@@ -95,7 +91,6 @@
       "tech": "HTML · JavaScript",
       "image": "images/works/essay.jpg",
       "alt": "영어 에세이 첨삭 도구 화면. 누가 쓰는지 고르는 첫 단계",
-      "tags": "",
       "links": [],
       "status": "published",
       "visible": true
@@ -110,7 +105,6 @@
       "tech": "Next.js · Supabase",
       "image": "images/works/studycafe.jpg",
       "alt": "스터디카페 앱 프로토타입 화면. 좌석 현황과 입실 버튼이 있다",
-      "tags": "",
       "links": [],
       "status": "published",
       "visible": true
@@ -125,7 +119,6 @@
       "tech": "HTML · JavaScript",
       "image": "images/works/balance.jpg",
       "alt": "저울 금고 게임의 난이도 선택 화면",
-      "tags": "",
       "links": [],
       "status": "published",
       "visible": true
@@ -140,7 +133,6 @@
       "tech": "HTML · JavaScript · 앱 설치 지원",
       "image": "images/works/stop.jpg",
       "alt": "0.1초 멈춰 챌린지의 숫자판과 시작 버튼",
-      "tags": "",
       "links": [],
       "status": "published",
       "visible": true
@@ -155,7 +147,6 @@
       "tech": "HTML · JavaScript · 보드게임",
       "image": "images/works/crossroad.jpg",
       "alt": "갈림길 게임의 대상 선택 화면",
-      "tags": "",
       "links": [],
       "status": "published",
       "visible": true
@@ -170,7 +161,6 @@
       "tech": "HTML · JavaScript",
       "image": "images/works/rps.jpg",
       "alt": "AI를 이겨라 가위바위보 화면",
-      "tags": "",
       "links": [],
       "status": "published",
       "visible": true
@@ -185,7 +175,6 @@
       "tech": "HTML · JavaScript",
       "image": "images/works/kiosk.jpg",
       "alt": "키오스크 주문 연습의 수업 선택 화면",
-      "tags": "",
       "links": [],
       "status": "published",
       "visible": true
@@ -200,7 +189,6 @@
       "tech": "HTML · JavaScript · Python",
       "image": "images/works/forest.jpg",
       "alt": "움직이는 사계절 숲의 학생용과 강사용 선택 화면",
-      "tags": "",
       "links": [],
       "status": "published",
       "visible": true
@@ -215,7 +203,6 @@
       "tech": "HTML · JavaScript · Python",
       "image": "images/works/cardnews.jpg",
       "alt": "카드뉴스 제작 화면. 사진과 활동 내용을 넣는 칸이 있다",
-      "tags": "",
       "links": [],
       "status": "published",
       "visible": true
@@ -230,7 +217,6 @@
       "tech": "HTML · CSS · JavaScript",
       "image": "images/works/aiclass.jpg",
       "alt": "영드림아우름센터 AI 교실의 수업 목록 화면",
-      "tags": "",
       "links": [],
       "status": "published",
       "visible": true
@@ -245,7 +231,6 @@
       "tech": "HTML · JavaScript",
       "image": "images/works/timer.jpg",
       "alt": "5분이 표시된 수업 타이머",
-      "tags": "",
       "links": [],
       "status": "published",
       "visible": true
@@ -260,7 +245,6 @@
       "tech": "",
       "image": "",
       "alt": "",
-      "tags": "",
       "links": [
         {
           "label": "코드",
@@ -280,7 +264,6 @@
       "tech": "",
       "image": "",
       "alt": "",
-      "tags": "",
       "links": [
         {
           "label": "코드",
@@ -300,7 +283,6 @@
       "tech": "",
       "image": "",
       "alt": "",
-      "tags": "",
       "links": [
         {
           "label": "코드",
@@ -320,7 +302,6 @@
       "tech": "",
       "image": "",
       "alt": "",
-      "tags": "",
       "links": [
         {
           "label": "코드",
@@ -340,7 +321,6 @@
       "tech": "",
       "image": "",
       "alt": "",
-      "tags": "",
       "links": [
         {
           "label": "코드",
@@ -360,7 +340,6 @@
       "tech": "",
       "image": "",
       "alt": "",
-      "tags": "",
       "links": [
         {
           "label": "코드",
@@ -380,7 +359,6 @@
       "tech": "",
       "image": "",
       "alt": "",
-      "tags": "",
       "links": [
         {
           "label": "코드",
@@ -400,7 +378,6 @@
       "tech": "",
       "image": "",
       "alt": "",
-      "tags": "",
       "links": [],
       "status": "published",
       "visible": true
@@ -415,7 +392,6 @@
       "tech": "",
       "image": "",
       "alt": "",
-      "tags": "",
       "links": [],
       "status": "published",
       "visible": true
@@ -430,7 +406,6 @@
       "tech": "",
       "image": "",
       "alt": "",
-      "tags": "",
       "links": [],
       "status": "published",
       "visible": true
@@ -445,7 +420,6 @@
       "tech": "",
       "image": "",
       "alt": "",
-      "tags": "초등, 환경",
       "links": [],
       "status": "published",
       "visible": true
@@ -460,7 +434,6 @@
       "tech": "",
       "image": "",
       "alt": "",
-      "tags": "초등, AI·SW",
       "links": [],
       "status": "published",
       "visible": true
@@ -475,7 +448,6 @@
       "tech": "",
       "image": "",
       "alt": "",
-      "tags": "성인, 디지털",
       "links": [],
       "status": "published",
       "visible": true
@@ -490,7 +462,6 @@
       "tech": "",
       "image": "",
       "alt": "",
-      "tags": "초등, 과학",
       "links": [],
       "status": "published",
       "visible": true
@@ -505,7 +476,6 @@
       "tech": "",
       "image": "",
       "alt": "",
-      "tags": "초등",
       "links": [],
       "status": "published",
       "visible": true
@@ -520,7 +490,6 @@
       "tech": "",
       "image": "",
       "alt": "",
-      "tags": "환경",
       "links": [],
       "status": "published",
       "visible": true
@@ -535,7 +504,6 @@
       "tech": "",
       "image": "",
       "alt": "",
-      "tags": "성인, AI·SW",
       "links": [],
       "status": "published",
       "visible": true
@@ -550,7 +518,6 @@
       "tech": "",
       "image": "",
       "alt": "",
-      "tags": "",
       "links": [],
       "status": "published",
       "visible": true
@@ -565,52 +532,6 @@
       "tech": "",
       "image": "",
       "alt": "",
-      "tags": "",
-      "links": [],
-      "status": "published",
-      "visible": true
-    },
-    {
-      "id": "contest-2026",
-      "group": "contest",
-      "title": "다재다능한 1인 창작자",
-      "kind": "2026 · 출품",
-      "summary": "월드컵 AI 에이전트와 함께하는 창작 퀘스트. 4차시 수업과정안을 2인 팀으로 만들었습니다.",
-      "detail": "대상: 초등 5~6학년, 40분 수업.\n\n제출한 것: 수업과정안, 4차시 수업자료, 현장 수업 적용 보고서와 영상.",
-      "tech": "2026 SW미래채움 수업과정안 공모전",
-      "image": "",
-      "alt": "",
-      "tags": "초등, AI·SW",
-      "links": [],
-      "status": "published",
-      "visible": true
-    },
-    {
-      "id": "contest-2025",
-      "group": "contest",
-      "title": "미래를 위한 초록빛 약속",
-      "kind": "2025 · 출품",
-      "summary": "창원 북부리의 천연기념물 팽나무를 중심으로, AI·SW를 더해 생태 문제를 풀어 보는 프로젝트 수업입니다. 3인 팀.",
-      "detail": "나무를 감정을 가진 생명체로 바라보며 배우는 동기를 만드는 것이 기획 의도였습니다.\n\n제출한 것: 1~4차시 수업자료, 활동지와 평가지, 현장 수업 적용 보고서.",
-      "tech": "2025 SW미래채움 수업과정안 공모전",
-      "image": "",
-      "alt": "",
-      "tags": "환경, AI·SW",
-      "links": [],
-      "status": "published",
-      "visible": true
-    },
-    {
-      "id": "contest-2024",
-      "group": "contest",
-      "title": "너의 줄무늬를 보여줘!",
-      "kind": "2024 · 원장상 수상",
-      "summary": "기후위기를 보여 주는 가열화 줄무늬를 배우고, AI 캐릭터와 AI 음악으로 알리는 4차시 수업입니다. 2인 팀.",
-      "detail": "2024년 SW미래채움 수업과정안 공모전에서 원장상을 받았습니다.\n\n1차시 기후위기와 가열화 줄무늬\n2차시 인공지능\n3차시 AI 캐릭터로 전하는 기후위기\n4차시 AI 음악으로 전하는 기후위기",
-      "tech": "정보통신산업진흥원(NIPA) 원장상 · 2024.11.02",
-      "image": "",
-      "alt": "",
-      "tags": "환경, AI·SW",
       "links": [],
       "status": "published",
       "visible": true

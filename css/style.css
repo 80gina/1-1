@@ -165,6 +165,19 @@ ul { list-style: none; }
 .timeline time { font-size: 0.9rem; font-weight: 700; color: var(--accent); }
 .career-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-m); }
 .career-grid p + h3 { margin-top: var(--space-l); }
+
+/* 자격 표 */
+.certs__scroll { overflow-x: auto; }
+.certs table { width: 100%; border-collapse: collapse; text-align: left; }
+.certs th, .certs td { padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; word-break: keep-all; }
+.certs thead th { font-size: 0.85rem; color: var(--muted); }
+.certs tbody th { font-weight: 700; }
+@media (max-width: 599px) {
+  .certs thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .certs tr { display: block; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+  .certs th, .certs td { display: block; padding: 0; border: 0; }
+  .certs td { font-size: 0.85rem; color: var(--muted); }
+}
 .plain li { padding: 0.15rem 0; }
 
 /* ===== 7. 프로젝트 카드 (Grid: 칸 수가 화면 폭에 따라 자동으로 바뀐다) ===== */
@@ -255,52 +268,6 @@ ul { list-style: none; }
 .item__links { display: flex; flex-wrap: wrap; gap: var(--space-m); margin-top: var(--space-l); }
 .item__nav { display: flex; justify-content: space-between; gap: var(--space-m); margin-top: var(--space-xl); padding-top: var(--space-m); border-top: 1px solid var(--line); }
 
-/* 대상·주제 태그 */
-.chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.chips:empty { display: none; }
-.chip { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.1rem 0.6rem 0.1rem 0.45rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; line-height: 1.6; color: #25302b; background: #ecebe6; }
-.chip i { font-style: normal; }
-.skill .chip, .lane .chip { color: #25302b; }
-.chip--who { background: #fff0c9; }
-.chip--eco { background: #cfeed6; }
-.chip--aisw { background: #dbe0ff; }
-.chip--digital { background: #ffe0c2; }
-.chip--science { background: #cdeaf5; }
-.chip--contents { background: #fbd7e6; }
-.lessons .chips { margin-top: var(--space-s); }
-.skill__art { display: block; width: 100%; margin-bottom: var(--space-s); border-radius: 12px; }
-.skill .chips { margin: var(--space-s) 0; }
-
-/* 주제별 경력 타임라인 */
-.lane { --lane: var(--accent); margin-top: var(--space-m); padding: var(--space-m); background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); border-top: 6px solid var(--lane); }
-.lane--aisw { --lane: #5f6fd1; }
-.lane--digital { --lane: #e8912f; }
-.lane--eco { --lane: #3f9b63; }
-.lane h4 { font-size: 1.1rem; }
-.lane h4 small { color: var(--muted); font-weight: 400; }
-.lane ol { list-style: none; }
-.lane li { display: grid; grid-template-columns: 1fr; gap: var(--space-s); padding: var(--space-m) 0; border-bottom: 1px solid var(--line); }
-.lane li:last-child { border-bottom: 0; padding-bottom: 0; }
-.lane__what { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem var(--space-s); }
-.lane__what time { flex: 0 0 100%; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
-.lane__what .chips { flex: 0 0 100%; margin-top: 0.25rem; }
-.lane__bar { align-self: center; }
-.lane__bar svg { display: block; width: 100%; height: 22px; background: var(--bg-tint); border-radius: 6px; }
-.lane__bar rect { fill: var(--lane); }
-.lane__bar line { stroke: var(--line); stroke-width: 0.4; }
-.lane__years { display: flex; font-size: 0.7rem; color: var(--muted); }
-.lane__years span { flex: 1; }
-
-/* 공모전 */
-.contests { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-m); }
-.contest { display: flex; flex-direction: column; gap: var(--space-s); }
-.contest--award { border: 2px solid #e0a92f; }
-.contest__icon { font-size: 2.2rem; line-height: 1; }
-.contest em { font-style: normal; font-weight: 700; font-size: 0.85rem; color: var(--accent); }
-.contest h4 { margin: 0.25rem 0 var(--space-s); font-size: 1.1rem; line-height: 1.4; }
-.contest small { display: block; margin-top: var(--space-s); color: var(--muted); }
-.contest .chips { margin-top: var(--space-s); }
-
 /* ===== 8. 문의 폼 ===== */
 .form { max-width: 560px; }
 .field { margin-bottom: var(--space-s); }
@@ -348,7 +315,6 @@ ul { list-style: none; }
 
 /* ===== 11. 태블릿 (768px 이상): 햄버거를 숨기고 메뉴를 가로로 ===== */
 @media (min-width: 768px) {
-  .lane li { grid-template-columns: 1.2fr 1fr; gap: var(--space-l); }
   .nav__hamburger { display: none; }
   .nav__menu {
     display: flex;
