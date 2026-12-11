@@ -17,8 +17,8 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-GROUPS = {"featured", "class", "code", "lesson", "space"}
-FIELDS = ["id", "group", "title", "kind", "summary", "detail", "tech", "image", "alt"]
+GROUPS = {"featured", "class", "code", "lesson", "space", "contest"}
+FIELDS = ["id", "group", "title", "kind", "summary", "detail", "tech", "image", "alt", "tags"]
 MAX_BODY = 12 * 1024 * 1024
 
 

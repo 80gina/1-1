@@ -40,6 +40,7 @@ const showItem = (item, items) => {
       <p class="item__group">${escapeHtml(group?.name ?? "")}</p>
       <h1>${escapeHtml(item.title)}</h1>
       ${item.kind ? `<p class="item__kind">${escapeHtml(item.kind)}</p>` : ""}
+      ${item.tags ? `<div class="chips">${tagChips(item.tags)}</div>` : ""}
       ${item.image ? `<img class="item__image" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt || item.title)}">` : ""}
       ${item.summary ? `<p class="item__summary">${escapeHtml(item.summary)}</p>` : ""}
       ${paragraphs.map((p) => `<p class="item__text">${escapeHtml(p)}</p>`).join("")}

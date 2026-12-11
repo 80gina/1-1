@@ -20,6 +20,48 @@ const loadContent = async () => {
   return { design: data.design ?? 1, items };
 };
 
+// 태그 이름 → [그림, 색 종류]. 목록에 없는 말은 기본 모양으로 보인다
+const TAGS = {
+  유아: ["🧸", "who"], 초등: ["🎒", "who"], 중등: ["📘", "who"], 청소년: ["🧢", "who"],
+  성인: ["🙋", "who"], 시니어: ["🌼", "who"], 장애인: ["🤝", "who"],
+  환경: ["🌱", "eco"], "AI·SW": ["🤖", "aisw"], 디지털: ["📱", "digital"],
+  과학: ["🔬", "science"], 콘텐츠: ["🎨", "contents"],
+};
+
+const tagChips = (tags = "") => String(tags).split(",").map((t) => t.trim()).filter(Boolean)
+  .map((name) => {
+    const [icon, kind] = TAGS[name] ?? ["🏷️", "etc"];
+    return `<span class="chip chip--${kind}"><i aria-hidden="true">${icon}</i>${escapeHtml(name)}</span>`;
+  }).join("");
+
+// HTML 에 data-tags 로 적어 둔 자리를 태그로 채운다
+const fillChips = (root) => {
+  root.querySelectorAll("[data-tags]").forEach((box) => { box.innerHTML = tagChips(box.dataset.tags); });
+};
+
+// 경력 막대: 2024년 1월부터 이번 달까지를 100 으로 보고 위치를 계산한다
+const FIRST_YEAR = 2024;
+const monthNumber = (text) => {
+  const [year, month] = text.split("-").map(Number);
+  return (year - FIRST_YEAR) * 12 + month - 1;
+};
+
+const drawBars = (root) => {
+  const today = new Date();
+  const now = (today.getFullYear() - FIRST_YEAR) * 12 + today.getMonth() + 1;
+  const years = Array.from({ length: today.getFullYear() - FIRST_YEAR + 1 }, (_, i) => FIRST_YEAR + i);
+  const lines = years.map((_, i) => `<line x1="${((i * 12) / now) * 100}" x2="${((i * 12) / now) * 100}" y1="0" y2="10"></line>`).join("");
+  root.querySelectorAll(".lane li[data-start]").forEach((row) => {
+    const start = monthNumber(row.dataset.start);
+    const end = row.dataset.end ? monthNumber(row.dataset.end) + 1 : now;
+    row.querySelector(".lane__bar")?.remove();
+    row.insertAdjacentHTML("beforeend", `<div class="lane__bar" aria-hidden="true">
+      <svg viewBox="0 0 100 10" preserveAspectRatio="none">${lines}
+        <rect x="${(start / now) * 100}" y="2" width="${Math.max(((end - start) / now) * 100, 2)}" height="6"></rect></svg>
+      <div class="lane__years">${years.map((y) => `<span>${y}</span>`).join("")}</div></div>`);
+  });
+};
+
 const externalLinks = (links = []) =>
   links.map(({ label, url }) =>
     `<a href="${safeUrl(url)}" target="_blank" rel="noopener">${escapeHtml(label)} ↗</a>`).join("");
@@ -45,7 +87,22 @@ const codeRow = (item) => `
 
 const lessonCard = (item) => `
   <li class="card linked"><a class="stretched" href="${detailUrl(item)}"><b>${escapeHtml(item.title)}</b></a>
-    <span>${escapeHtml(item.kind)}</span></li>`;
+    <span>${escapeHtml(item.kind)}</span>
+    <span class="chips">${tagChips(item.tags)}</span></li>`;
+
+const isAward = (item) => /상\s*수상|원장상|대상|최우수|우수상|장려|금상|은상|동상/.test(item.kind);
+
+const contestCard = (item) => `
+  <article class="contest card linked${isAward(item) ? " contest--award" : ""}">
+    <span class="contest__icon" aria-hidden="true">${isAward(item) ? "🏆" : "📄"}</span>
+    <div>
+      <em>${escapeHtml(item.kind)}</em>
+      <h4><a class="stretched" href="${detailUrl(item)}">${escapeHtml(item.title)}</a></h4>
+      <p>${escapeHtml(item.summary)}</p>
+      ${item.tech ? `<small>${escapeHtml(item.tech)}</small>` : ""}
+      <div class="chips">${tagChips(item.tags)}</div>
+    </div>
+  </article>`;
 
 const spaceCard = (item) => `
   <article class="card linked reveal">
@@ -60,10 +117,13 @@ const GROUPS = {
   code: { name: "공부하며 만든 프로그램", list: "#code-list", draw: codeRow },
   lesson: { name: "수업 프로그램", list: "#lesson-list", draw: lessonCard },
   space: { name: "운영하는 공간", list: "#space-list", draw: spaceCard },
+  contest: { name: "공모전 수상·출품", list: "#contest-list", draw: contestCard },
 };
 
 // root 안에 있는 목록 칸을 모두 채운다. 항목이 없는 묶음은 제목까지 숨긴다
 const renderGroups = (root, items) => {
+  fillChips(root);
+  drawBars(root);
   Object.entries(GROUPS).forEach(([key, { list, draw }]) => {
     const box = root.querySelector(list);
     if (!box) return;

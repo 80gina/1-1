@@ -6,7 +6,7 @@
 //   pending             등록한 항목을 고치다가 임시저장한 내용 (홈페이지는 예전 그대로)
 
 const $ = (selector) => document.querySelector(selector);
-const TEXT_FIELDS = ["group", "title", "kind", "summary", "detail", "tech", "alt"];
+const TEXT_FIELDS = ["group", "title", "kind", "summary", "detail", "tech", "alt", "tags"];
 
 const state = { design: 1, items: [], selected: null, filter: "all", image: "", dirty: false };
 

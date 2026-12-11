@@ -2,7 +2,7 @@
 
 코디세이 1-1 "나를 소개하는 웹페이지 처음부터 만들기" 과제입니다. 외부 라이브러리 없이 HTML, CSS, JavaScript만으로 만들었습니다.
 
-- 배포 URL: **아직 배포 전** (GitHub Pages로 배포한 뒤 주소를 여기에 적습니다)
+- 배포 URL: https://80gina.github.io/1-1/
 - 보고서: [docs/보고서.md](docs/보고서.md)
 - 검사 기록: [docs/verification.md](docs/verification.md)
 
