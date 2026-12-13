@@ -4,6 +4,8 @@
 
 - 배포 URL: https://80gina.github.io/1-1/
 - 보고서: [docs/보고서.md](docs/보고서.md)
+- 발표자료: [docs/발표자료.md](docs/발표자료.md)
+- 시연 시나리오: [docs/시연시나리오.md](docs/시연시나리오.md)
 - 검사 기록: [docs/verification.md](docs/verification.md)
 
 ## 화면
@@ -48,7 +50,7 @@ index.html        화면의 뼈대
 css/style.css     꾸미기
 js/main.js        동작
 images/           프로필 사진, 작업물 화면(works/)
-docs/             보고서, 검사 기록, 스크린샷
+docs/             보고서, 발표자료, 시연 시나리오, 검사 기록, 스크린샷
 ```
 
 ## 내 컴퓨터에서 열기
