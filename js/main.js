@@ -9,6 +9,8 @@ const MAX_PROJECTS = 12;
 const TYPING_TEXT = "어려운 기술을 쉬운 말로 바꿔 드립니다.";
 // 문의를 받을 이메일. 적어 두면 보내기를 누를 때 방문자의 메일 앱이 열린다
 const CONTACT_EMAIL = "yellow_mug@naver.com";
+// Formspree 에서 만든 폼 주소(https://formspree.io/f/...)를 적으면 메일 앱 없이 바로 전송한다
+const FORM_ENDPOINT = "";
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => document.querySelectorAll(selector);
@@ -217,6 +219,27 @@ FIELDS.forEach((field) => {
   });
 });
 
+const sendForm = async (form, data) => {
+  const status = $("#form-success");
+  const button = form.querySelector('[type="submit"]');
+  button.disabled = true;
+  status.textContent = "보내는 중입니다...";
+  try {
+    const response = await fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(data),
+    });
+    if (!response.ok) throw new Error(`전송 응답 ${response.status}`);
+    form.reset();
+    status.textContent = "문의를 보냈습니다. 감사합니다!";
+  } catch (error) {
+    console.warn("문의를 보내지 못했습니다:", error.message);
+    status.textContent = `전송하지 못했습니다. ${CONTACT_EMAIL} 로 메일을 보내 주세요.`;
+  }
+  button.disabled = false;
+};
+
 $("#contact-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const errors = FIELDS.map((field) => [field, checkField(field, $(`#${field}`).value)]);
@@ -234,6 +257,10 @@ $("#contact-form").addEventListener("submit", (event) => {
     return;
   }
   const [name, email, message] = FIELDS.map((field) => $(`#${field}`).value.trim());
+  if (FORM_ENDPOINT) {
+    sendForm(event.target, { name, email, message });
+    return;
+  }
   const subject = encodeURIComponent(`[강의 문의] ${name}`);
   const body = encodeURIComponent(`${message}\n\n답장 받을 이메일: ${email}`);
   window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;

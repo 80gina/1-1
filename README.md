@@ -60,3 +60,14 @@ Live Server가 없으면 이 폴더에서 아래 명령을 실행한 뒤 브라�
 ```powershell
 python -m http.server 8011
 ```
+
+## 보너스 과제
+
+| 항목 | 상태 | 위치 (`js/main.js`) |
+| --- | --- | --- |
+| 프로젝트 필터(언어별) | 구현 | `renderProjects` |
+| 타자기 효과 | 구현 | `typeText` |
+| 시스템 다크 모드 감지 | 구현 | `systemDark` |
+| 문의 폼 실제 전송 | 코드 준비, **전송은 미설정** | `FORM_ENDPOINT`, `sendForm` |
+
+실제 전송을 켜려면 https://formspree.io 에서 본인이 가입해 폼을 만들고, 받은 주소를 `FORM_ENDPOINT`에 적습니다. 비어 있으면 지금처럼 메일 앱이 열립니다.
