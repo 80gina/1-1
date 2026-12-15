@@ -9,8 +9,12 @@ const MAX_PROJECTS = 12;
 const TYPING_TEXT = "어려운 기술을 쉬운 말로 바꿔 드립니다.";
 // 문의를 받을 이메일. 적어 두면 보내기를 누를 때 방문자의 메일 앱이 열린다
 const CONTACT_EMAIL = "yellow_mug@naver.com";
-// Formspree 에서 만든 폼 주소(https://formspree.io/f/...)를 적으면 메일 앱 없이 바로 전송한다
-const FORM_ENDPOINT = "";
+// 문의 내용을 받는 구글폼. 주소와 칸 번호(entry.숫자)는 구글폼 미리보기 화면에서 얻는다.
+// 비워 두면 위 이메일로 메일 앱이 열린다
+const GOOGLE_FORM = {
+  url: "https://docs.google.com/forms/d/e/1FAIpQLSfPouiGyG4tk1qqegjvePtffG7A3iEt4_f6FIgcXmg9eaFPDw/formResponse",
+  entries: { name: "entry.1711721810", email: "entry.619888891", message: "entry.947780890" },
+};
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => document.querySelectorAll(selector);
@@ -239,12 +243,10 @@ const sendForm = async (form, data) => {
   button.disabled = true;
   status.textContent = "보내는 중입니다...";
   try {
-    const response = await fetch(FORM_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(data),
-    });
-    if (!response.ok) throw new Error(`전송 응답 ${response.status}`);
+    // 구글폼은 다른 주소에서 온 요청의 답을 읽게 해 주지 않아(no-cors) 보냈다는 것까지만 알 수 있다
+    const body = new URLSearchParams();
+    Object.entries(GOOGLE_FORM.entries).forEach(([field, entry]) => body.append(entry, data[field]));
+    await fetch(GOOGLE_FORM.url, { method: "POST", mode: "no-cors", body });
     form.reset();
     status.textContent = "문의를 보냈습니다. 감사합니다!";
   } catch (error) {
@@ -265,14 +267,14 @@ $("#contact-form").addEventListener("submit", (event) => {
     $(`#${firstWrong[0]}`).focus();
     return;
   }
-  if (!CONTACT_EMAIL) {
-    // 받을 주소가 없으면 보냈다고 말하지 않는다
-    $("#form-success").textContent = "입력은 확인했습니다. 다만 전송 기능을 준비 중이라 아직 전달되지 않습니다.";
+  const [name, email, message] = FIELDS.map((field) => $(`#${field}`).value.trim());
+  if (GOOGLE_FORM.url) {
+    sendForm(event.target, { name, email, message });
     return;
   }
-  const [name, email, message] = FIELDS.map((field) => $(`#${field}`).value.trim());
-  if (FORM_ENDPOINT) {
-    sendForm(event.target, { name, email, message });
+  if (!CONTACT_EMAIL) {
+    // 받을 곳이 없으면 보냈다고 말하지 않는다
+    $("#form-success").textContent = "입력은 확인했습니다. 다만 전송 기능을 준비 중이라 아직 전달되지 않습니다.";
     return;
   }
   const subject = encodeURIComponent(`[강의 문의] ${name}`);
