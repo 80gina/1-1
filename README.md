@@ -7,6 +7,41 @@
 - 발표자료: [docs/발표자료.md](docs/발표자료.md)
 - 시연 시나리오: [docs/시연시나리오.md](docs/시연시나리오.md)
 - 검사 기록: [docs/verification.md](docs/verification.md)
+- **미션 답안 모음: [docs/미션답안.md](docs/미션답안.md)** (아래 [미션 답안](#미션-답안) 표에서 항목별로 바로 갑니다)
+
+## 미션 답안
+
+미션 원문의 항목마다 답과 근거(코드 줄) 링크를 [docs/미션답안.md](docs/미션답안.md) 한 문서에 모았습니다. 판정은 2026-12-15에 저장소 코드를 보고 AI(Claude)가 정리한 것이며 평가 결과가 아닙니다.
+
+| 미션 항목 | 판정 | 답 바로가기 |
+| --- | --- | --- |
+| 최종 결과물 ① 반응형 웹사이트 | 충족 | [F1](docs/미션답안.md#f1) |
+| 최종 결과물 ② 인터랙티브 UI | 충족 | [F2](docs/미션답안.md#f2) |
+| 최종 결과물 ③ 외부 API 연동 | 충족 | [F3](docs/미션답안.md#f3) |
+| 최종 결과물 ④ 상태 유지(localStorage) | 충족 | [F4](docs/미션답안.md#f4) |
+| 최종 결과물 ⑤ 배포(GitHub Pages) | 충족 | [F5](docs/미션답안.md#f5) |
+| 설명 ① 시맨틱 태그를 쓰는 이유와 기준 | ✏️ 초안 | [G1](docs/미션답안.md#g1) |
+| 설명 ② Flexbox와 Grid | ✏️ 초안 | [G2](docs/미션답안.md#g2) |
+| 설명 ③ querySelector와 addEventListener | ✏️ 초안 | [G3](docs/미션답안.md#g3) |
+| 설명 ④ 화살표 함수·구조분해·map/filter | ✏️ 초안 | [G4](docs/미션답안.md#g4) |
+| 설명 ⑤ fetch·async/await와 상태 표시 | ✏️ 초안 | [G5](docs/미션답안.md#g5) |
+| 설명 ⑥ 이벤트 → 상태 → DOM 업데이트 | ✏️ 초안 | [G6](docs/미션답안.md#g6) |
+| 요구 1. 프로젝트 기본 구성 | 충족 (Live Server는 **본인 확인 필요**) | [R1](docs/미션답안.md#r1) |
+| 요구 2. HTML 구조(시맨틱) | 충족 | [R2](docs/미션답안.md#r2) |
+| 요구 3. CSS 레이아웃·반응형 | 충족 | [R3](docs/미션답안.md#r3) |
+| 요구 4. JavaScript 기초(DOM·이벤트) | **일부** (`classList.remove` 미사용) | [R4](docs/미션답안.md#r4) |
+| 요구 5. 인터랙션 6가지 | 충족 | [R5](docs/미션답안.md#r5) |
+| 요구 6. 폼 UX | **일부** (메일 앱 열기 방식) | [R6](docs/미션답안.md#r6) |
+| 요구 7. ES6+와 배열 메서드 | 충족 | [R7](docs/미션답안.md#r7) |
+| 요구 8. 비동기 처리와 API | 충족 | [R8](docs/미션답안.md#r8) |
+| 요구 9. 상태 관리 패턴 | 충족 | [R9](docs/미션답안.md#r9) |
+| 요구 10. 배포 | 충족 (배포 주소 확인은 일부) | [R10](docs/미션답안.md#r10) |
+| 보너스 1. 프로젝트 필터링 | 구현 | [B1](docs/미션답안.md#b1) |
+| 보너스 2. 타이핑 효과 | 구현 | [B2](docs/미션답안.md#b2) |
+| 보너스 3. 폼 실제 전송 | **미완** (주소 비어 있음) | [B3](docs/미션답안.md#b3) |
+| 보너스 4. 시스템 다크 모드 감지 | 구현 | [B4](docs/미션답안.md#b4) |
+| 개발 환경·제약 | 충족 (Chrome 직접 확인은 미실행) | [C1](docs/미션답안.md#c1) [C2](docs/미션답안.md#c2) [C3](docs/미션답안.md#c3) |
+| AI 사전평가 지적(73%, 11/15) | 설명 보강 | [P1](docs/미션답안.md#p1) [P2](docs/미션답안.md#p2) [P3](docs/미션답안.md#p3) [P4](docs/미션답안.md#p4) [P5](docs/미션답안.md#p5) [P6](docs/미션답안.md#p6) [P7](docs/미션답안.md#p7) |
 
 ## 화면
 
@@ -46,11 +81,22 @@
 ## 폴더 구조
 
 ```text
-index.html        화면의 뼈대
-css/style.css     꾸미기
-js/main.js        동작
+index.html        화면의 뼈대(메인 페이지)
+detail.html       작업물 상세 화면
+admin.html        관리자 화면(내 컴퓨터에서만 열림)
+admin.py          관리자 화면을 여는 작은 서버(관리자.bat 이 실행)
+관리자.bat        관리자 화면 실행 파일
+css/style.css     꾸미기(색, 배치, 반응형)
+css/poster.css    첫 화면 3가지(그림 이력서·포스터·잡지형)의 꾸미기
+css/admin.css     관리자 화면 꾸미기
+js/main.js        동작(다크 모드, 메뉴, 스크롤, GitHub API, 폼)
+js/content.js     작업물 목록을 data/content.json 에서 불러와 그리기
+js/poster.js      첫 화면 3가지 그리기
+js/detail.js      상세 화면 그리기
+js/admin.js       관리자 화면 동작
+data/content.json 작업물·수업 프로그램 내용
 images/           프로필 사진, 작업물 화면(works/)
-docs/             보고서, 발표자료, 시연 시나리오, 검사 기록, 스크린샷
+docs/             보고서, 미션 답안, 발표자료, 시연 시나리오, 검사 기록, 스크린샷
 ```
 
 ## 내 컴퓨터에서 열기
