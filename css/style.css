@@ -21,7 +21,8 @@
 }
 
 /* ===== 2. 어두운 화면: 변수 값만 바꾼다 ===== */
-[data-theme="dark"] {
+[data-theme="dark"],
+:root.dark {
   --bg: #101613;
   --bg-tint: #18211c;
   --card: #1e2923;

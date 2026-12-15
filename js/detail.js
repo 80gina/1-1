@@ -18,7 +18,10 @@ const applyTheme = () => {
     // 저장소를 못 쓰면 컴퓨터 설정을 따른다
   }
   theme ??= window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-theme", theme);
+  const root = document.documentElement;
+  root.setAttribute("data-theme", theme);
+  root.classList.remove("light", "dark");
+  root.classList.add(theme);
 };
 
 const showMissing = () => {

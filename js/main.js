@@ -42,7 +42,11 @@ const state = {
 /* ---------- 1. 다크 모드 ---------- */
 const renderTheme = () => {
   const dark = state.theme === "dark";
-  document.documentElement.setAttribute("data-theme", state.theme);
+  const root = document.documentElement;
+  // 미션 요구대로 data-theme 속성으로 바꾸고, class(light/dark)도 함께 맞춘다
+  root.setAttribute("data-theme", state.theme);
+  root.classList.remove("light", "dark");
+  root.classList.add(state.theme);
   const button = $("#theme-toggle");
   button.textContent = dark ? "☀️" : "🌙";
   button.setAttribute("aria-label", dark ? "밝은 화면으로 바꾸기" : "어두운 화면으로 바꾸기");
@@ -74,6 +78,16 @@ const renderMenu = () => {
 $("#menu-toggle").addEventListener("click", () => {
   state.menuOpen = !state.menuOpen;
   renderMenu();
+  // 키보드 사용자를 위해 열리면 첫 메뉴 항목으로 포커스를 옮긴다
+  if (state.menuOpen) $(".nav__link").focus();
+});
+
+// Esc 로 메뉴를 닫고 포커스를 햄버거 버튼으로 돌려 보낸다
+document.addEventListener("keydown", ({ key }) => {
+  if (key !== "Escape" || !state.menuOpen) return;
+  state.menuOpen = false;
+  renderMenu();
+  $("#menu-toggle").focus();
 });
 
 /* ---------- 3. 부드러운 스크롤 ---------- */

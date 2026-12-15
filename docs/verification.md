@@ -70,3 +70,16 @@
 ## 금지 항목 검색
 
 `var` 선언, `onclick` 같은 인라인 이벤트, `style=` 속성, React·Vue·jQuery·Bootstrap·Tailwind, 외부 스크립트를 `index.html`, `js/main.js`, `css/style.css`에서 검색했고 나온 것이 없습니다.
+
+## 2026-12-15 보완 뒤 재검사
+
+AI 사전평가 지적을 반영해 코드를 고친 뒤(테마에 class 추가, `classList.remove`, 메뉴 포커스 이동과 `Esc` 닫기) `localhost:8011`에서 Playwright(Edge)로 다시 검사했습니다. Chrome으로 직접 열어 본 것은 아닙니다.
+
+- 기존 검사 55개: 모두 통과 (옛 문구 1개는 지금 동작인 "메일 앱이 열린다"에 맞게 고쳐서 실행)
+- 새로 확인한 것:
+  - 달 버튼 → `<html>`이 `data-theme="dark"` + `class="dark"`로 바뀌고, 다시 누르면 `light`로 바뀜 (이전 class는 제거됨)
+  - `data-theme`을 지우고 `class="dark"`만 둬도 같은 어두운 배경색이 나옴
+  - 햄버거를 열면 포커스가 첫 메뉴 항목으로 이동, `Esc`를 누르면 메뉴가 닫히고 포커스가 햄버거 버튼으로 돌아옴. 닫힌 상태의 `Esc`는 아무 일도 없음
+  - 상세 화면(`detail.html`)도 `data-theme`과 class가 함께 붙음
+  - 화면 오류(pageerror) 없음
+- 배포 주소(GitHub Pages)에는 아직 반영되지 않았습니다. 올린 뒤 다시 확인해야 합니다.
