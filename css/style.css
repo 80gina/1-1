@@ -1,5 +1,6 @@
 /* ===== 1. 색, 글꼴, 간격을 변수로 모아 둔다 ===== */
 :root {
+  /* 색: 배경, 글자, 강조, 선, 오류 (다크 모드에서 값이 바뀌는 변수군) */
   --bg: #fffdf8;
   --bg-tint: #f3efe4;
   --card: #ffffff;
@@ -9,13 +10,21 @@
   --accent-text: #ffffff;
   --line: #d9d4c6;
   --error: #b3261e;
+
+  /* 그림자 (다크 모드에서 더 진하게) */
   --shadow: 0 4px 16px rgba(20, 40, 30, 0.10);
   --shadow-hover: 0 10px 26px rgba(20, 40, 30, 0.18);
+
+  /* 타이포: 글꼴 */
   --font: "Pretendard", "Malgun Gothic", system-ui, sans-serif;
+
+  /* 간격: 작게 → 크게 (여백, 카드 안쪽, 섹션 사이) */
   --space-s: 0.5rem;
   --space-m: 1rem;
   --space-l: 2rem;
   --space-xl: 4rem;
+
+  /* 크기와 모양: 메뉴 높이, 모서리 둥글기 */
   --header-height: 64px;
   --radius: 14px;
 }

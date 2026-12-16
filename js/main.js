@@ -187,19 +187,26 @@ const loadProjects = async () => {
   state.projects = { status: "loading", repos: [], filter: "전체" };
   renderProjects();
   try {
+    // ① 요청: 답이 올 때까지 기다린다 (네트워크가 끊기면 여기서 오류가 난다)
     const response = await fetch(API_URL);
-    // 요청 한도(시간당 60회)를 넘으면 403 이 온다
+    // ② 응답 확인: fetch 는 403 같은 답도 오류로 보지 않으므로 직접 오류로 만든다
+    //    요청 한도(시간당 60회)를 넘으면 403 이 온다
     if (!response.ok) throw new Error(`GitHub 응답 ${response.status}`);
+    // ③ 응답 JSON 처리: 본문을 객체로 바꾸고 복제(fork)한 저장소는 뺀다
     const data = await response.json();
     state.projects.repos = data.filter(({ fork }) => !fork);
+    // ④ 성공 상태로 바꾼다 (아래 renderProjects 가 카드로 그린다)
     state.projects.status = "success";
   } catch (error) {
+    // ⑤ 실패 분기: ①②③ 어디서 났든 한곳에서 잡아 오류 상태로 바꾼다
     console.warn("프로젝트를 불러오지 못했습니다:", error.message);
     state.projects.status = "error";
   }
   renderProjects();
 };
 
+// 이벤트 위임: 버튼마다 따로 달지 않고 부모(#filters)에 한 번만 건다.
+// 버튼은 renderProjects 가 다시 그릴 때마다 새로 만들어지는데, 부모는 그대로라 연결이 사라지지 않는다.
 $("#filters").addEventListener("click", ({ target }) => {
   const button = target.closest("[data-language]");
   if (!button) return;
@@ -227,6 +234,8 @@ const renderField = (field, message) => {
   input.setAttribute("aria-invalid", String(message !== ""));
 };
 
+// input 이벤트: 글자를 칠 때마다. 이미 오류가 보이는 칸만 고치는 즉시 다시 검사한다.
+// (제출 이벤트는 아래 submit 에서 모든 칸을 한꺼번에 검사하고 보낸다)
 FIELDS.forEach((field) => {
   $(`#${field}`).addEventListener("input", ({ target }) => {
     $("#form-success").textContent = "";
@@ -256,6 +265,7 @@ const sendForm = async (form, data) => {
   button.disabled = false;
 };
 
+// submit 이벤트: 제출 버튼을 눌렀을 때 한 번. 모든 칸 검사 → 통과하면 전송(sendForm)
 $("#contact-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const errors = FIELDS.map((field) => [field, checkField(field, $(`#${field}`).value)]);
